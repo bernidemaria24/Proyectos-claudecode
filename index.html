@@ -1,138 +1,152 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mi Perfil</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aprendiendo Claude Code</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #0f0f0f;
+      color: #e0e0e0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      color: #d97706;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      color: #9ca3af;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      max-width: 900px;
+      width: 100%;
+    }
+
+    .card {
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      border-color: #d97706;
+      transform: translateY(-4px);
+    }
+
+    .card .icon {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .card h2 {
+      font-size: 1.1rem;
+      color: #f5f5f5;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: #9ca3af;
+      line-height: 1.5;
+    }
+
+    .card code {
+      display: inline-block;
+      background: #2a2a2a;
+      color: #d97706;
+      font-size: 0.85rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      margin-top: 0.5rem;
+    }
+
+    footer {
+      margin-top: 3rem;
+      font-size: 0.85rem;
+      color: #4b5563;
+    }
+  </style>
 </head>
 <body>
 
-  <!-- PANTALLA DE LOGIN -->
-  <div id="login-screen" class="screen">
-    <div class="login-box">
-      <div class="lock-icon">🔒</div>
-      <h2>Acceso privado</h2>
-      <p class="subtitle">Ingresa tu contraseña para continuar</p>
-      <form id="login-form">
-        <input
-          type="password"
-          id="password-input"
-          placeholder="Contraseña"
-          autocomplete="current-password"
-          required
-        />
-        <p id="error-msg" class="error hidden">Contraseña incorrecta</p>
-        <button type="submit">Entrar</button>
-      </form>
+  <header>
+    <h1>Claude Code</h1>
+    <p>Tu asistente de programacion en la terminal</p>
+  </header>
+
+  <div class="cards">
+    <div class="card">
+      <div class="icon">💬</div>
+      <h2>Habla en lenguaje natural</h2>
+      <p>Describe lo que quieres hacer y Claude lo implementa directamente en tu codigo.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">📁</div>
+      <h2>Lee y edita archivos</h2>
+      <p>Claude puede leer, crear y modificar archivos de tu proyecto de forma autonoma.</p>
+      <code>claude "crea un componente Button"</code>
+    </div>
+
+    <div class="card">
+      <div class="icon">🔍</div>
+      <h2>Busca en el codigo</h2>
+      <p>Encuentra funciones, patrones y errores en cualquier parte de tu repositorio.</p>
+      <code>claude "donde se maneja el login"</code>
+    </div>
+
+    <div class="card">
+      <div class="icon">🧪</div>
+      <h2>Corre comandos</h2>
+      <p>Ejecuta tests, builds y scripts del sistema directamente desde la sesion.</p>
+      <code>claude "corre los tests y arregla los fallos"</code>
+    </div>
+
+    <div class="card">
+      <div class="icon">🌿</div>
+      <h2>Git integrado</h2>
+      <p>Crea commits, ramas y pull requests con instrucciones en espanol.</p>
+      <code>claude "haz commit con mis cambios"</code>
+    </div>
+
+    <div class="card">
+      <div class="icon">⚡</div>
+      <h2>Modo autonomo</h2>
+      <p>Deja que Claude complete tareas largas sin interrupciones, verificando su propio trabajo.</p>
+      <code>claude --dangerously-skip-permissions</code>
     </div>
   </div>
 
-  <!-- PANTALLA DE PERFIL -->
-  <div id="profile-screen" class="screen hidden">
-    <button id="logout-btn" title="Cerrar sesión">✕ Salir</button>
+  <footer>
+    Creado con Claude Code &mdash; 2026
+  </footer>
 
-    <div class="profile-card">
-      <!-- Reemplaza el src con la URL o ruta de tu foto -->
-      <div class="avatar-wrapper">
-        <img
-          id="profile-photo"
-          src="https://placehold.co/150x150/6c63ff/ffffff?text=Foto"
-          alt="Mi foto"
-        />
-      </div>
-
-      <!-- Cambia este texto por tu nombre -->
-      <h1 class="name">Tu Nombre</h1>
-
-      <!-- Cambia esta descripción por la tuya -->
-      <p class="bio">Una breve descripción sobre ti. ¿Qué haces? ¿Qué te apasiona?</p>
-
-      <div class="social-links">
-        <!-- Cambia el href por tu URL de Twitter/X -->
-        <a
-          href="https://twitter.com/tu_usuario"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="social-btn twitter"
-        >
-          <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
-            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.257 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"/>
-          </svg>
-          Twitter / X
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    // ─────────────────────────────────────────────────────────────────────────
-    // CONFIGURACIÓN DE CONTRASEÑA
-    // Para cambiar la contraseña:
-    //   1. Abre la consola del navegador (F12 → Console)
-    //   2. Ejecuta: hashPassword("tu_nueva_contraseña")
-    //   3. Copia el hash que aparece
-    //   4. Reemplaza el valor de PASSWORD_HASH abajo
-    //
-    // Contraseña actual: 1234
-    // ─────────────────────────────────────────────────────────────────────────
-    const PASSWORD_HASH = "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4";
-
-    async function sha256(message) {
-      const msgBuffer = new TextEncoder().encode(message);
-      const hashBuffer = await crypto.subtle.digest("SHA-256", msgBuffer);
-      const hashArray = Array.from(new Uint8Array(hashBuffer));
-      return hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
-    }
-
-    // Útil para generar hash de una nueva contraseña desde la consola
-    window.hashPassword = async (pwd) => {
-      const hash = await sha256(pwd);
-      console.log("Hash de tu contraseña:\n" + hash);
-      return hash;
-    };
-
-    const loginScreen  = document.getElementById("login-screen");
-    const profileScreen = document.getElementById("profile-screen");
-    const loginForm    = document.getElementById("login-form");
-    const passwordInput = document.getElementById("password-input");
-    const errorMsg     = document.getElementById("error-msg");
-    const logoutBtn    = document.getElementById("logout-btn");
-
-    function showProfile() {
-      loginScreen.classList.add("hidden");
-      profileScreen.classList.remove("hidden");
-    }
-
-    function showLogin() {
-      profileScreen.classList.add("hidden");
-      loginScreen.classList.remove("hidden");
-      passwordInput.value = "";
-      errorMsg.classList.add("hidden");
-    }
-
-    // Si ya está autenticado en esta sesión, saltar el login
-    if (sessionStorage.getItem("authenticated") === "true") {
-      showProfile();
-    }
-
-    loginForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const hash = await sha256(passwordInput.value);
-      if (hash === PASSWORD_HASH) {
-        sessionStorage.setItem("authenticated", "true");
-        showProfile();
-      } else {
-        errorMsg.classList.remove("hidden");
-        passwordInput.value = "";
-        passwordInput.focus();
-      }
-    });
-
-    logoutBtn.addEventListener("click", () => {
-      sessionStorage.removeItem("authenticated");
-      showLogin();
-    });
-  </script>
 </body>
 </html>
