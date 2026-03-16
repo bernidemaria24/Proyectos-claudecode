@@ -3,136 +3,100 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mi Perfil</title>
-  <link rel="stylesheet" href="styles.css" />
+  <title>Bienvenida</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card {
+      background: white;
+      border-radius: 24px;
+      padding: 50px 40px;
+      max-width: 480px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.25);
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: #4a3f8f;
+      margin-bottom: 28px;
+      letter-spacing: 0.5px;
+    }
+
+    .foto-bienvenida {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 5px solid #667eea;
+      margin: 0 auto 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+    }
+
+    p {
+      font-size: 1.05rem;
+      color: #555;
+      line-height: 1.8;
+      margin-bottom: 36px;
+    }
+
+    .boton {
+      display: inline-block;
+      padding: 14px 44px;
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      color: white;
+      font-size: 1rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      letter-spacing: 1px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 6px 20px rgba(245, 87, 108, 0.45);
+    }
+
+    .boton:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(245, 87, 108, 0.5);
+    }
+
+    .boton:active {
+      transform: translateY(0);
+    }
+  </style>
 </head>
 <body>
+  <div class="card">
+    <h1>Bienvenida a Mi Pagina</h1>
 
-  <!-- PANTALLA DE LOGIN -->
-  <div id="login-screen" class="screen">
-    <div class="login-box">
-      <div class="lock-icon">🔒</div>
-      <h2>Acceso privado</h2>
-      <p class="subtitle">Ingresa tu contraseña para continuar</p>
-      <form id="login-form">
-        <input
-          type="password"
-          id="password-input"
-          placeholder="Contraseña"
-          autocomplete="current-password"
-          required
-        />
-        <p id="error-msg" class="error hidden">Contraseña incorrecta</p>
-        <button type="submit">Entrar</button>
-      </form>
-    </div>
+    <div class="foto-bienvenida">🌸</div>
+
+    <p>
+      Hola! Soy tu nueva pagina web, creada con mucho amor y codigo.
+      Aqui encontraras todo lo que necesitas para comenzar una aventura
+      digital increible. Gracias por visitarme!
+    </p>
+
+    <button class="boton" onclick="alert('Gracias por visitar mi pagina!')">
+      Saludar
+    </button>
   </div>
-
-  <!-- PANTALLA DE PERFIL -->
-  <div id="profile-screen" class="screen hidden">
-    <button id="logout-btn" title="Cerrar sesión">✕ Salir</button>
-
-    <div class="profile-card">
-      <!-- Reemplaza el src con la URL o ruta de tu foto -->
-      <div class="avatar-wrapper">
-        <img
-          id="profile-photo"
-          src="https://placehold.co/150x150/6c63ff/ffffff?text=Foto"
-          alt="Mi foto"
-        />
-      </div>
-
-      <!-- Cambia este texto por tu nombre -->
-      <h1 class="name">Tu Nombre</h1>
-
-      <!-- Cambia esta descripción por la tuya -->
-      <p class="bio">Una breve descripción sobre ti. ¿Qué haces? ¿Qué te apasiona?</p>
-
-      <div class="social-links">
-        <!-- Cambia el href por tu URL de Twitter/X -->
-        <a
-          href="https://twitter.com/tu_usuario"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="social-btn twitter"
-        >
-          <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
-            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.257 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"/>
-          </svg>
-          Twitter / X
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    // ─────────────────────────────────────────────────────────────────────────
-    // CONFIGURACIÓN DE CONTRASEÑA
-    // Para cambiar la contraseña:
-    //   1. Abre la consola del navegador (F12 → Console)
-    //   2. Ejecuta: hashPassword("tu_nueva_contraseña")
-    //   3. Copia el hash que aparece
-    //   4. Reemplaza el valor de PASSWORD_HASH abajo
-    //
-    // Contraseña actual: 1234
-    // ─────────────────────────────────────────────────────────────────────────
-    const PASSWORD_HASH = "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4";
-
-    async function sha256(message) {
-      const msgBuffer = new TextEncoder().encode(message);
-      const hashBuffer = await crypto.subtle.digest("SHA-256", msgBuffer);
-      const hashArray = Array.from(new Uint8Array(hashBuffer));
-      return hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
-    }
-
-    // Útil para generar hash de una nueva contraseña desde la consola
-    window.hashPassword = async (pwd) => {
-      const hash = await sha256(pwd);
-      console.log("Hash de tu contraseña:\n" + hash);
-      return hash;
-    };
-
-    const loginScreen  = document.getElementById("login-screen");
-    const profileScreen = document.getElementById("profile-screen");
-    const loginForm    = document.getElementById("login-form");
-    const passwordInput = document.getElementById("password-input");
-    const errorMsg     = document.getElementById("error-msg");
-    const logoutBtn    = document.getElementById("logout-btn");
-
-    function showProfile() {
-      loginScreen.classList.add("hidden");
-      profileScreen.classList.remove("hidden");
-    }
-
-    function showLogin() {
-      profileScreen.classList.add("hidden");
-      loginScreen.classList.remove("hidden");
-      passwordInput.value = "";
-      errorMsg.classList.add("hidden");
-    }
-
-    // Si ya está autenticado en esta sesión, saltar el login
-    if (sessionStorage.getItem("authenticated") === "true") {
-      showProfile();
-    }
-
-    loginForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const hash = await sha256(passwordInput.value);
-      if (hash === PASSWORD_HASH) {
-        sessionStorage.setItem("authenticated", "true");
-        showProfile();
-      } else {
-        errorMsg.classList.remove("hidden");
-        passwordInput.value = "";
-        passwordInput.focus();
-      }
-    });
-
-    logoutBtn.addEventListener("click", () => {
-      sessionStorage.removeItem("authenticated");
-      showLogin();
-    });
-  </script>
 </body>
 </html>
